@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@import "@fontsource-variable/sen";
+
+@theme inline {
+  --font-sens: "Sen Variable", sans-serif;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+body {
+  background-color: white;
+  color: black;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+html {
+  font-family: var(--font-sens);
+  background: white;
+}
+
+
+@layer base {
+  select {
+    background-color: white;
+    color: black;
+    border: 1px solid black;
+  }
+
+  option {
+    background-color: white;
+    color: black;
+  }
+
+  input,
+  textarea {
+    background-color: white;
+    color: black;
+    border: 1px solid black;
+  }
+
+  input[type="date"] {
+    color-scheme: light;
+    cursor: pointer;
+  }
+
+  input[type="checkbox"] {
+    accent-color: #2563eb;
+  }
+}
+
+
+.action-input {
+  @apply w-full px-3 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-indigo-400 text-sm;
+}
+
+.action-btn {
+  @apply w-full mt-3 py-2 rounded-lg text-white font-semibold transition;
+}
+
+.input-sm {
+  @apply border border-slate-200 rounded px-3 py-1 focus:ring-2 focus:ring-indigo-400 outline-none;
+}
+
+.badge-blue {
+  @apply px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold;
+}
+
+.badge-indigo {
+  @apply px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-semibold;
+}
+
+.btn-green {
+  @apply px-3 py-1 bg-emerald-600 text-white rounded text-xs;
+}
+
+.btn-gray {
+  @apply px-3 py-1 bg-slate-400 text-white rounded text-xs;
+}
+
+.btn-cyan {
+  @apply px-3 py-1 bg-cyan-600 text-white rounded text-xs;
+}
+
+.btn-rose {
+  @apply px-3 py-1 bg-rose-600 text-white rounded text-xs;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.landing-gradient-text {
+  background: linear-gradient(135deg, #2563EB 0%, #7C3AED 50%, #2563EB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.landing-mesh-bg {
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(59,130,246,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 20%, rgba(139,92,246,0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 90%, rgba(16,185,129,0.06) 0%, transparent 55%);
+}
+
+/*
+ * Minimal re-implementation of the tailwindcss-animate "enter" utilities.
+ * Plenty of components already reference animate-in, fade-in, zoom-in-95,
+ * slide-in-from-*, duration-* expecting that plugin's behavior — define it
+ * so those classes actually animate instead of being silent no-ops.
+ */
+@layer utilities {
+  .animate-in {
+    animation-name: enter;
+    animation-duration: 150ms;
+    animation-fill-mode: both;
+    --tw-enter-opacity: initial;
+    --tw-enter-scale: initial;
+    --tw-enter-translate-x: initial;
+    --tw-enter-translate-y: initial;
+  }
+
+  .fade-in {
+    --tw-enter-opacity: 0;
+  }
+
+  .zoom-in-95 {
+    --tw-enter-scale: 0.95;
+  }
+
+  .slide-in-from-top-1 {
+    --tw-enter-translate-y: -0.25rem;
+  }
+  .slide-in-from-top-2 {
+    --tw-enter-translate-y: -0.5rem;
+  }
+  .slide-in-from-top-4 {
+    --tw-enter-translate-y: -1rem;
+  }
+  .slide-in-from-bottom-2 {
+    --tw-enter-translate-y: 0.5rem;
+  }
+  .slide-in-from-left-2 {
+    --tw-enter-translate-x: -0.5rem;
+  }
+  .slide-in-from-left-4 {
+    --tw-enter-translate-x: -1rem;
+  }
+  .slide-in-from-right {
+    --tw-enter-translate-x: 100%;
+  }
+  .slide-in-from-right-2 {
+    --tw-enter-translate-x: 0.5rem;
+  }
+
+  .duration-150 {
+    animation-duration: 150ms;
+  }
+  .duration-200 {
+    animation-duration: 200ms;
+  }
+  .duration-300 {
+    animation-duration: 300ms;
+  }
+  .duration-500 {
+    animation-duration: 500ms;
+  }
+  .duration-700 {
+    animation-duration: 700ms;
+  }
+  .duration-1000 {
+    animation-duration: 1000ms;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(
+        var(--tw-enter-translate-x, 0),
+        var(--tw-enter-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--tw-enter-scale, 1),
+        var(--tw-enter-scale, 1),
+        var(--tw-enter-scale, 1)
+      );
+  }
+}
